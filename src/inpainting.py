@@ -169,8 +169,15 @@ def sweep_table(
                 "G_pop_emp": e["G_pop"].mean(), "G_bar": de["G_bar"].mean(),
                 "bias2_emp": e["bias2"].mean(), "bias2_bar": de["bias2_bar"].mean(),
                 "V_emp": e["V"].mean(), "V_bar": de["V_bar"].mean(),
+                "sigma2": float(np.mean(pop["sigma2"])),
             })
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    # Convention with the irreducible error sigma^2 counted in the bias (E[G] = bias^2 + V, V -> 0 for large n)
+    for k in ("bias2_emp", "bias2_bar"):
+        df[k.replace("bias2", "bias2_incl_sigma2")] = df[k] + df["sigma2"]
+    for k in ("V_emp", "V_bar"):
+        df[k.replace("V", "V_excl_sigma2")] = df[k] - df["sigma2"]
+    return df
 
 
 def plot_sweep(df: pd.DataFrame, title: str, path: Path) -> None:

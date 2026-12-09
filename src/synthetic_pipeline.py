@@ -30,7 +30,7 @@ def estimate_population(
     Results are cached on disk outside the repository, keyed by the Monte-Carlo configuration.
     """
     cache = Path(config.POP_CACHE_DIR) / (
-        f"pop_{n_pop}_{m_draws}_{seed}_{config.SEED_SETUP}_k{config.MASK_KEEP_PROB}_v{config.AUG_NOISE_VAR}.npz"
+        f"pop_{n_pop}_{m_draws}_{seed}_{config.SEED_SETUP}_k{config.MASK_KEEP_PROB}_v{config.AUG_NOISE_VAR}_s{config.LABEL_NOISE_VAR}.npz"
     )
     if cache.exists():
         with np.load(cache) as f:

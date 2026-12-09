@@ -13,7 +13,7 @@ SPECTRUM_EXPONENT = 1.0  # Sigma_X eigenvalues k^{-EXPONENT}, k = 1..d (Section 
 TEACHER_HIDDEN = [1000, 1000, 1000]  # hidden sizes of phi_star (Section 4.1)
 STUDENT_HIDDEN = [500, 500]  # hidden sizes of phi (Section 4.1)
 MLP_ACTIVATION = "tanh"  # hidden activation of both MLPs (not specified in the paper)
-LABEL_NOISE_VAR = 0.5  # sigma^2, variance of eps ~ N(0, 0.5) (Section 4.1; variance reading)
+LABEL_NOISE_VAR = 0.25  # sigma^2, variance of eps; the paper writes eps ~ N(0, 0.5), read as standard deviation 0.5 (Section 4.1)
 MASK_KEEP_PROB = 0.2  # P(m_i = 1): coordinate kept, others replaced by noise (Section 4.1 / Appendix Example 2)
 AUG_NOISE_VAR = 0.5  # per-coordinate variance of the replacement noise eta (Section 4.1)
 SEED_SETUP = 20240601  # seed of Q and of the MLP weights (not specified in the paper)
