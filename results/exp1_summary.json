@@ -1,0 +1,21 @@
+{
+  "reps": 40,
+  "n_train": 700,
+  "n_pop": 40000,
+  "m_draws": 32,
+  "max_G_reldev_table": 0.05072208383019544,
+  "max_G_reldev_lambda_ge_0.1": 0.00517265349063991,
+  "max_xi_absdev_table": 0.0013614189124962484,
+  "max_chi_absdev_table": 0.03193697540744092,
+  "max_abs_G_eq14_minus_direct_test_rep0": 0.004905464825656569,
+  "augmentation_improves_over_alpha0_empirical": {
+    "0.01": true,
+    "0.1": false,
+    "1.0": false
+  },
+  "augmentation_improves_over_alpha0_deterministic": {
+    "0.01": true,
+    "0.1": false,
+    "1.0": false
+  }
+}
